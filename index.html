@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery</title>
+  <style>
+    .lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.lightbox.is-open {
+  display: flex;
+}
+
+.lightbox__overlay {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+}
+
+/* контейнер */
+.lightbox__content {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.lightbox__image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+
+.lightbox__button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 2rem;
+  color: white;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.gallery {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+  margin: 20px;
+}
+
+.gallery__item {
+  flex: 0 1 auto;
+}
+
+.gallery__image {
+  display: block;
+  max-width: 200px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.gallery__image:hover {
+  transform: scale(1.05);
+}
+  </style>
+</head>
+<body>
+    <ul class="js-gallery gallery">
+    <li class="gallery__item">
+      <a class="gallery__link" href="https://pixabay.com/get/g337bee57de22b2f46f8d67e3ddd97c994815e0ed9ec9d22c6eb1280a77e61512c9fef2b89f1c22a8a02424ec6962031671250d2b4feea4df02777a3d5c1d2f35_1280.jpg">
+        <img class="gallery__image" src="https://pixabay.com/get/g82caa718e3839df937a44a901b4a230f971e465c24e96e5d400e835e8026f44372cec957ec9c8f2dac897270d0cbfa8e_640.jpg" data-source="https://pixabay.com/get/g337bee57de22b2f46f8d67e3ddd97c994815e0ed9ec9d22c6eb1280a77e61512c9fef2b89f1c22a8a02424ec6962031671250d2b4feea4df02777a3d5c1d2f35_1280.jpg" alt="Весняні квіти" />
+      </a>
+    </li>
+    <li class="gallery__item">
+      <a class="gallery__link" href="https://pixabay.com/get/g884ee6c34dc81cad8a1268c8fbd59920a15e748a61e7664e4c06194761ff2c24d71328d5801b44be77bee875e3dd679f109d2fd1bbcc0f8e18532d38e1d60d5b_1280.jpg">
+        <img class="gallery__image" src="https://pixabay.com/get/g28c180d2c459d4cc5f281791ef168306de35c7ae2112aa451db6f7be64090bc8c04addef42737986aaf378f8ae1dfa19_640.jpg" data-source="https://pixabay.com/get/g884ee6c34dc81cad8a1268c8fbd59920a15e748a61e7664e4c06194761ff2c24d71328d5801b44be77bee875e3dd679f109d2fd1bbcc0f8e18532d38e1d60d5b_1280.jpg" alt="Рожеві троянди" />
+      </a>
+    </li>
+    <li class="gallery__item">
+      <a class="gallery__link" href="https://pixabay.com/get/g905c41d7fa0e229cea4d981c4e5581cf070809b60c53a8f2bcc9318d6441d45bcf183ee156b816f7c284f82fb670ccd4a52679e5f19a5ea5a5d1aeb1665f44d2_1280.jpg">
+        <img class="gallery__image" src="https://pixabay.com/get/g49c7bd7f9cfd611014b745a11ebe9aae980d885ffae9a7ea8f2953064a47e7982f98e085cba68386e672a255b4b28e1e_640.jpg" data-source="https://pixabay.com/get/g905c41d7fa0e229cea4d981c4e5581cf070809b60c53a8f2bcc9318d6441d45bcf183ee156b816f7c284f82fb670ccd4a52679e5f19a5ea5a5d1aeb1665f44d2_1280.jpg" alt="Соняшники" />
+      </a>
+    </li>
+  </ul>
+
+  <div class="lightbox js-lightbox">
+    <div class="lightbox__overlay"></div>
+    <div class="lightbox__content">
+      <img class="lightbox__image" src="" alt="" />
+      <button type="button" class="lightbox__button" data-action="close-lightbox">✖</button>
+    </div>
+  </div>
+   
+  <script src="app.js" type="module"></script>
+</body>
+</html>
